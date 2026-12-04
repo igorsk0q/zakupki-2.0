@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zakupki</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2316a34a'/%3E%3Cpath d='M110 150h52l44 168h171l36-120H186' fill='none' stroke='%23fff' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light;--bg:#f2f6f3;--card:#fff;--tx:#12211a;--mu:#6b7c72;--ac:#16a34a;--ac2:#0f8a3c;--soft:#e7f5ec;--bd:#e1e9e3;--dg:#dc2626;--sh:0 4px 18px #0f2a1a14}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b120e;--card:#151f19;--tx:#e9f2ed;--mu:#8ea397;--ac:#22c55e;--ac2:#16a34a;--soft:#1b2d22;--bd:#24342a;--dg:#f87171;--sh:0 4px 18px #0006}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0b120e;--card:#151f19;--tx:#e9f2ed;--mu:#8ea397;--ac:#22c55e;--ac2:#16a34a;--soft:#1b2d22;--bd:#24342a;--dg:#f87171;--sh:0 4px 18px #0006}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:96px;min-height:100vh}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:22px 20px 30px;border-radius:0 0 28px 28px;display:flex;align-items:center;justify-content:space-between}
+.hero h1{margin:0;font-size:26px;letter-spacing:-.5px}.hero small{opacity:.85;display:block;font-size:13px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;border-radius:0 0 22px 22px;box-shadow:var(--sh)}
+.top .tt{flex:1;text-align:center;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{background:#ffffff2e;color:#fff;border:0;border-radius:20px;padding:8px 13px;font-weight:700;font-variant-numeric:tabular-nums;height:auto;min-width:0}
+.fin{background:#fff;color:var(--ac2);border:0;border-radius:20px;padding:8px 14px;font-weight:700;height:auto}
+main{padding:16px;max-width:560px;margin:0 auto}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card.tap{cursor:pointer}.card.tap:active{transform:scale(.985)}
+.ch{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ch b{font-size:18px}.mu{color:var(--mu);font-size:13px}
+.bar{height:6px;background:var(--soft);border-radius:4px;margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);border-radius:14px;padding:4px 10px;font-size:13px}.chip b{color:var(--ac);margin-left:4px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}
+.nm{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}
+.done .nm{text-decoration:line-through;color:var(--mu)}
+.qb{background:var(--soft);color:var(--ac);font-weight:700;border-radius:12px;padding:3px 11px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1.5px solid var(--bd);border-radius:14px;padding:12px;min-width:0;width:100%}
+input:focus,textarea:focus{outline:0;border-color:var(--ac)}
+input.q{width:58px;text-align:center;padding:10px 2px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;color:var(--tx);background:var(--soft);min-width:38px;height:38px;display:inline-grid;place-items:center}
+button svg,nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button.ok{background:var(--ac);color:#fff;width:46px;height:46px;border-radius:14px;flex:none}
+button.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;width:100%;height:50px;font-weight:700;border-radius:16px;box-shadow:var(--sh)}
+button.ghost{background:transparent;color:var(--mu)}
+button.del{background:transparent;color:var(--dg)}
+.chk{width:30px;min-width:30px;height:30px;border-radius:50%;border:2px solid var(--ac);background:transparent;color:#fff;padding:0}
+.chk svg{width:16px;height:16px;stroke-width:3;opacity:0}
+.done .chk{background:var(--ac)}.done .chk svg{opacity:1}
+.add{display:flex;gap:8px;align-items:center;margin-top:12px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;background:var(--card);border-radius:24px;box-shadow:0 6px 28px #0003;padding:6px;max-width:536px;margin:0 auto}
+nav button{flex:1;height:54px;background:transparent;color:var(--mu);font-size:11px;border-radius:18px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center}
+nav button.on{background:var(--soft);color:var(--ac);font-weight:700}
+.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-top:1px solid var(--bd)}
+.set:first-child{border-top:0}.set input,.set select{width:auto}
+.days{display:flex;gap:6px;flex-wrap:wrap;padding:4px 0 8px}
+.days button{width:42px;height:42px;border-radius:50%}.days button.on{background:var(--ac);color:#fff}
+.sw{width:52px;height:30px;border-radius:15px;position:relative;padding:0;background:var(--bd)}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 3px #0004}
+.sw.on{background:var(--ac)}.sw.on::after{left:25px}
+.empty{text-align:center;color:var(--mu);padding:44px 10px}.empty div{font-size:44px}
+.stat{display:flex;gap:10px;margin-bottom:14px}.stat .card{flex:1;margin:0;text-align:center}.stat b{display:block;font-size:20px;color:var(--ac)}
+.amt{font-weight:800;color:var(--ac);white-space:nowrap}
+#md{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#md.on{display:flex}#md .box{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+#md h3{margin:0 0 12px}.two{display:flex;gap:10px;margin-top:12px}
+#toast{position:fixed;left:20px;right:20px;bottom:100px;background:#111c;color:#fff;backdrop-filter:blur(8px);padding:12px;border-radius:14px;display:none;text-align:center;z-index:10}
+</style></head><body>
+<div id="t"></div><main id="m"></main><div id="md"></div><div id="toast"></div>
+<nav id="nv"></nav>
+<script>
+const I={cart:'<path d="M3 4h2l2.4 11h10.2L20 7H6.2M9 20h.01M17 20h.01"/>',plus:'<path d="M12 5v14M5 12h14"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/>',share:'<path d="M12 3v12M8 7l4-4 4 4M5 12v7h14v-7"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',ok:'<path d="M5 12l5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',redo:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/>',dl:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24">${I[n]}</svg>`;
+const DAYS=[["Pn",1],["Wt",2],["Śr",3],["Cz",4],["Pt",5],["So",6],["Nd",0]];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s);
+let S;try{S=JSON.parse(localStorage.getItem("zakupy2")||"null")}catch(e){}
+if(!S)S={lists:[{id:uid(),name:"Zakupy na weekend",items:[["Mleko",2],["Chleb",1],["Jajka",10],["Masło",1]].map(([name,qty])=>({id:uid(),name,qty,done:false}))}],hist:[],run:null,
+ set:{remind:false,time:"18:00",days:[1,2,3,4,5,6,0],theme:"auto",defQty:1,sortDone:true,cur:"zł"},last:""};
+const save=()=>{try{localStorage.setItem("zakupy2",JSON.stringify(S))}catch(e){}};
+let view="home",draft={name:"",items:[]},modal=null,openH=null;
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const money=n=>n.toFixed(2).replace(".",",")+" "+S.set.cur;
+const dt=t=>new Date(t).toLocaleDateString("pl-PL",{day:"numeric",month:"short",year:"numeric"});
+const cur=()=>S.run&&S.lists.find(l=>l.id===S.run.id);
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",3200)}
+const prog=l=>{const d=l.items.filter(i=>i.done).length;return l.items.length?Math.round(d/l.items.length*100):0};
+
+function home(){
+ if(!S.lists.length)return `<div class="empty"><div>🛒</div>Brak list zakupów.<br>Dodaj pierwszą w zakładce „Nowa”.</div>`;
+ return S.lists.map(l=>`<div class="card tap" data-id="${l.id}" data-a="op"><div class="ch"><div><b>${esc(l.name)}</b><div class="mu">${l.items.length} produktów${S.run&&S.run.id===l.id?" • trwają zakupy ⏱":""}</div></div><div><button class="ghost" data-a="shL">${ic("share")}</button><button class="del" data-a="dlL">${ic("trash")}</button></div></div>
+ <div class="bar"><i style="width:${prog(l)}%"></i></div>
+ <div class="chips">${l.items.slice(0,5).map(i=>`<span class="chip">${esc(i.name)}<b>×${i.qty}</b></span>`).join("")}${l.items.length>5?`<span class="chip">+${l.items.length-5}</span>`:""}</div></div>`).join("")}
+
+function shop(l){
+ const it=S.set.sortDone?[...l.items].sort((a,b)=>a.done-b.done):l.items;
+ return `<div class="card">${it.map(i=>`<div class="row ${i.done?"done":""}" data-i="${i.id}"><button class="chk" data-a="tg">${ic("ok")}</button><span class="nm">${esc(i.name)}</span><button data-a="mn">−</button><input class="q" type="number" min="1" inputmode="numeric" value="${i.qty}" data-a="qt"><button data-a="pl">+</button><button class="del" data-a="di">${ic("x")}</button></div>`).join("")||`<div class="mu">Lista jest pusta</div>`}
+ <div class="add"><input placeholder="Dodaj produkt…" data-f="np"><input class="q" type="number" min="1" inputmode="numeric" value="${S.set.defQty}" data-f="nq"><button class="ok" data-a="ai">${ic("ok")}</button></div></div>`}
+
+function review(l){
+ return `<button class="ghost" data-a="bk" style="margin-bottom:10px;padding:0 12px">‹ Wróć do listy</button><div class="card"><b>Podsumowanie zakupów</b><div class="mu">Kupiono ${l.items.filter(i=>i.done).length} z ${l.items.length} produktów</div>
+ ${l.items.map(i=>`<div class="row ${i.done?"done":""}"><button class="chk" style="pointer-events:none">${ic("ok")}</button><span class="nm">${esc(i.name)}</span><span class="qb">×${i.qty}</span></div>`).join("")}</div>`}
+
+function create(){
+ return `<div class="card"><input placeholder="Nazwa listy (np. Biedronka)" id="ln" value="${esc(draft.name)}">
+ <div class="add"><input placeholder="Produkt" id="dp"><input class="q" type="number" min="1" inputmode="numeric" id="dq" value="${S.set.defQty}"><button class="ok" data-a="dok">${ic("ok")}</button></div></div>
+ <div class="card">${draft.items.map((i,x)=>`<div class="row" data-x="${x}"><span class="nm">${esc(i.name)}</span><span class="qb">×${i.qty}</span><button class="del" data-a="rm">${ic("x")}</button></div>`).join("")||`<div class="mu" style="text-align:center">Dodawaj produkty zielonym ✓</div>`}</div>
+ <button class="pri" data-a="svn">Zapisz listę</button>
+ <button class="ghost" data-a="imp" style="width:100%;margin-top:10px;height:44px">${ic("dl")}&nbsp;Importuj listę od znajomego</button>`}
+
+function hist(){
+ const n=new Date(),mo=S.hist.filter(h=>{const d=new Date(h.date);return d.getMonth()===n.getMonth()&&d.getFullYear()===n.getFullYear()});
+ const sum=mo.reduce((a,h)=>a+h.amount,0);
+ const st=`<div class="stat"><div class="card"><b>${money(sum)}</b><span class="mu">w tym miesiącu</span></div><div class="card"><b>${S.hist.length}</b><span class="mu">zakończonych zakupów</span></div></div>`;
+ if(!S.hist.length)return st+`<div class="empty"><div>🧾</div>Historia jest pusta.<br>Zakończ zakupy z listy, a pojawią się tutaj.</div>`;
+ return st+S.hist.map(h=>`<div class="card" data-id="${h.id}"><div class="ch" data-a="tgH" style="cursor:pointer"><div><b>${esc(h.name)}</b><div class="mu">${dt(h.date)} • ${Math.max(1,Math.round(h.dur/60000))} min • ${h.items.length} prod.</div></div><span class="amt">${money(h.amount)}</span></div>
+ ${openH===h.id?`<div style="margin-top:8px">${h.items.map(i=>`<div class="row ${i.done?"done":""}"><span class="nm">${esc(i.name)}</span><span class="qb">×${i.qty}</span></div>`).join("")}<div class="two"><button data-a="rb" style="flex:1;width:auto">${ic("redo")}&nbsp;Kup ponownie</button><button data-a="shH">${ic("share")}</button><button class="del" data-a="dH">${ic("trash")}</button></div></div>`:""}</div>`).join("")}
+
+function settings(){
+ const s=S.set;
+ return `<div class="card"><div class="set"><div><b>Przypomnienie o zakupach</b><div class="mu">Powiadomienie o wybranej porze</div></div><button class="sw ${s.remind?"on":""}" data-s="remind"></button></div>
+ <div class="set"><span>Godzina</span><input type="time" value="${s.time}" data-s="time"></div>
+ <div class="mu">Dni przypominania</div><div class="days">${DAYS.map(([n,d])=>`<button class="${s.days.includes(d)?"on":""}" data-d="${d}">${n}</button>`).join("")}</div>
+ <div class="set"><span>Zezwolenia na powiadomienia</span><button data-s="perm" style="padding:0 14px">Włącz</button></div>
+ <div class="set"><span>Wyślij test</span><button data-s="test" style="padding:0 14px">Test</button></div></div>
+ <div class="card"><div class="set"><span>Motyw</span><select data-s="theme"><option value="auto">Auto</option><option value="light">Jasny</option><option value="dark">Ciemny</option></select></div>
+ <div class="set"><span>Waluta</span><select data-s="cur">${["zł","€","$","£"].map(c=>`<option ${c===s.cur?"selected":""}>${c}</option>`).join("")}</select></div>
+ <div class="set"><span>Domyślna ilość</span><input class="q" type="number" min="1" value="${s.defQty}" data-s="defQty"></div>
+ <div class="set"><span>Kupione na dół listy</span><button class="sw ${s.sortDone?"on":""}" data-s="sortDone"></button></div>
+ <div class="set"><span>Wyczyść historię zakupów</span><button class="del" data-s="clh" style="padding:0 14px">Wyczyść</button></div></div>
+ <div class="mu" style="text-align:center">Zakupki • wersja 2.0</div>`}
+
+function modalHtml(){
+ if(!modal){return ""}
+ if(modal==="pay")return `<div class="box"><h3>Ile zapłaciłeś?</h3><input id="am" inputmode="decimal" placeholder="np. 84,50" autofocus><div class="mu" style="margin-top:6px">Czas zakupów: ${mmss(S.run.end-S.run.start)}</div><div class="two"><button data-a="cx" style="flex:1;width:auto;height:48px">Anuluj</button><button class="ok" data-a="pay" style="flex:2;width:auto;height:48px">Zapisz w historii</button></div></div>`;
+ return `<div class="box"><h3>Importuj listę</h3><textarea id="it" rows="5" placeholder="Wklej tutaj wiadomość z listą od znajomego"></textarea><div class="two"><button data-a="paste" style="flex:1;width:auto;height:48px">Wklej</button><button class="ok" data-a="doImp" style="flex:1;width:auto;height:48px">Importuj</button></div><button class="ghost" data-a="cx" style="width:100%;margin-top:6px">Anuluj</button></div>`}
+
+function theme(){const r=document.documentElement;S.set.theme==="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",S.set.theme)}
+function render(){
+ const l=cur();
+ if((view==="shop"||view==="review")&&!l)view="home";
+ const T={home:["Moje listy",S.lists.length+" aktywnych"],new:["Nowa lista","Zaplanuj zakupy"],hist:["Historia","Twoje zakończone zakupy"],set:["Ustawienia","Dopasuj aplikację"]};
+ if(view==="shop")$("#t").innerHTML=`<div class="top"><span class="pill">⏱ <span id="tm">${mmss(Date.now()-S.run.start)}</span></span><b class="tt">${esc(l.name)}</b><button class="fin" data-a="fin">Zakończ</button></div>`;
+ else if(view==="review")$("#t").innerHTML=`<div class="top"><span class="pill">⏱ ${mmss(S.run.end-S.run.start)}</span><b class="tt">Podsumowanie</b><button class="fin" data-a="sv">Zapisz</button></div>`;
+ else $("#t").innerHTML=`<div class="hero"><div><h1>${T[view][0]}</h1><small>${T[view][1]}</small></div>${view==="home"?`<button class="pill" data-a="imp" style="height:40px">${ic("dl")}</button>`:""}</div>`;
+ $("#m").innerHTML={home,new:create,hist,set:settings,shop:()=>shop(l),review:()=>review(l)}[view]();
+ const tabs=[["home","cart","Listy"],["new","plus","Nowa"],["hist","clock","Historia"],["set","gear","Ustawienia"]];
+ $("#nv").innerHTML=tabs.map(([v,i,n])=>`<button data-v="${v}" class="${view===v||(v==="home"&&(view==="shop"||view==="review"))?"on":""}">${ic(i)}${n}</button>`).join("");
+ $("#md").className=modal?"on":"";$("#md").innerHTML=modalHtml();
+ if(view==="set"){const t=document.querySelector('[data-s="theme"]');t.value=S.set.theme}
+ theme();save();
+}
+setInterval(()=>{const e=$("#tm");if(e&&S.run&&!S.run.end)e.textContent=mmss(Date.now()-S.run.start)},1000);
+
+const enc=l=>btoa(unescape(encodeURIComponent(JSON.stringify({n:l.name,i:l.items.map(i=>[i.name,i.qty])}))));
+const txt=l=>`🛒 ${l.name}\n`+l.items.map(i=>`• ${i.name} ×${i.qty}`).join("\n")+`\n\nImport w aplikacji Zakupki:\nZAKUPKI:${enc(l)}`;
+async function share(t){
+ const SH=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Share;
+ try{if(SH){await SH.share({text:t});return}if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(t);toast("Skopiowano do schowka – wklej w wiadomości")}catch(e){toast("Nie udało się udostępnić")}
+}
+function imp(t){const m=(t||"").match(/ZAKUPKI:([A-Za-z0-9+\/=]+)/);if(!m)return false;
+ try{const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));S.lists.unshift({id:uid(),name:String(d.n||"Importowana lista"),items:d.i.map(([n,q])=>({id:uid(),name:String(n),qty:Math.max(1,+q||1),done:false}))});return true}catch(e){return false}}
+
+const lid=e=>{const c=e.target.closest("[data-id]");return c&&c.dataset.id};
+document.addEventListener("click",async e=>{
+ const nv=e.target.closest("nav button");if(nv){view=nv.dataset.v;render();return}
+ if(e.target.id==="md"){modal=null;render();return}
+ const d=e.target.closest("[data-d]");if(d){const v=+d.dataset.d;S.set.days=S.set.days.includes(v)?S.set.days.filter(x=>x!==v):[...S.set.days,v];render();sync();return}
+ const sb=e.target.closest("button[data-s]");
+ if(sb){const k=sb.dataset.s;
+  if(k==="remind"||k==="sortDone")S.set[k]=!S.set[k];
+  else if(k==="perm")ask();else if(k==="test")notify("Test przypomnienia: czas na zakupy! 🛒");
+  else if(k==="clh"){if(!confirm("Wyczyścić całą historię?"))return;S.hist=[];toast("Historia wyczyszczona")}
+  render();if(k==="remind")sync();return}
+ const a=e.target.closest("[data-a]");if(!a)return;const act=a.dataset.a,id=lid(e);
+ const l=cur(),row=e.target.closest("[data-i]"),it=row&&l&&l.items.find(i=>i.id===row.dataset.i);
+ switch(act){
+  case"op":S.run=(S.run&&S.run.id===id&&!S.run.end)?S.run:{id,start:Date.now(),end:null};view="shop";break;
+  case"shL":e.stopPropagation();share(txt(S.lists.find(x=>x.id===id)));return;
+  case"dlL":e.stopPropagation();if(!confirm("Usunąć tę listę?"))return;S.lists=S.lists.filter(x=>x.id!==id);if(S.run&&S.run.id===id)S.run=null;break;
+  case"imp":modal="imp";break;
+  case"cx":modal=null;break;
+  case"paste":try{$("#it").value=await navigator.clipboard.readText()}catch(x){toast("Wklej ręcznie w polu")}return;
+  case"doImp":if(imp($("#it").value)){modal=null;view="home";toast("Lista zaimportowana ✓")}else{toast("Nie znaleziono listy w tekście");return}break;
+  case"tg":it.done=!it.done;break;
+  case"mn":it.qty=Math.max(1,it.qty-1);break;
+  case"pl":it.qty++;break;
+  case"di":l.items=l.items.filter(x=>x!==it);break;
+  case"ai":{const c=e.target.closest(".add"),n=c.querySelector('[data-f="np"]').value.trim();if(!n)return;l.items.push({id:uid(),name:n,qty:Math.max(1,parseInt(c.querySelector('[data-f="nq"]').value)||1),done:false});break}
+  case"fin":S.run.end=Date.now();view="review";break;
+  case"bk":S.run.end=null;view="shop";break;
+  case"sv":modal="pay";break;
+  case"pay":{const am=parseFloat(($("#am").value||"0").replace(",","."))||0;
+   S.hist.unshift({id:uid(),name:l.name,date:Date.now(),dur:S.run.end-S.run.start,amount:Math.max(0,am),items:l.items.map(i=>({name:i.name,qty:i.qty,done:i.done}))});
+   S.lists=S.lists.filter(x=>x!==l);S.run=null;modal=null;view="hist";toast("Zapisano w historii ✓");break}
+  case"dok":{const n=$("#dp").value.trim();if(!n){$("#dp").focus();return}draft.name=$("#ln").value;draft.items.push({name:n,qty:Math.max(1,parseInt($("#dq").value)||1)});render();$("#dp").focus();return}
+  case"rm":draft.name=$("#ln").value;draft.items.splice(+e.target.closest("[data-x]").dataset.x,1);break;
+  case"svn":{if(!draft.items.length){toast("Dodaj przynajmniej jeden produkt");return}S.lists.unshift({id:uid(),name:$("#ln").value.trim()||"Lista zakupów",items:draft.items.map(i=>({id:uid(),name:i.name,qty:i.qty,done:false}))});draft={name:"",items:[]};view="home";toast("Lista zapisana ✓");break}
+  case"tgH":openH=openH===id?null:id;break;
+  case"rb":{const h=S.hist.find(x=>x.id===id);S.lists.unshift({id:uid(),name:h.name,items:h.items.map(i=>({id:uid(),name:i.name,qty:i.qty,done:false}))});view="home";toast("Lista przywrócona ✓");break}
+  case"shH":{const h=S.hist.find(x=>x.id===id);share(txt({name:h.name,items:h.items}));return}
+  case"dH":if(!confirm("Usunąć wpis z historii?"))return;S.hist=S.hist.filter(x=>x.id!==id);break;
+  default:return;
+ }
+ render();
+});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.dataset.a==="qt"){const l=cur(),r=t.closest("[data-i]"),i=l.items.find(x=>x.id===r.dataset.i);i.qty=Math.max(1,parseInt(t.value)||1);render()}
+ else if(t.dataset.s){const k=t.dataset.s;S.set[k]=k==="defQty"?Math.max(1,parseInt(t.value)||1):t.value;render();if(k==="time")sync()}});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;
+ if(e.target.id==="dp"||e.target.id==="dq")document.querySelector('[data-a="dok"]').click();
+ else if(e.target.dataset.f)e.target.closest(".add").querySelector('[data-a="ai"]').click()});
+
+const LN=(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications)||null;
+async function sync(){
+ if(!LN)return;
+ try{
+  await LN.cancel({notifications:[1,2,3,4,5,6,7].map(id=>({id}))});
+  if(!S.set.remind)return;
+  let p=await LN.checkPermissions();
+  if(p.display!=="granted")p=await LN.requestPermissions();
+  if(p.display!=="granted"){toast("Zezwól na powiadomienia w ustawieniach telefonu");return}
+  const [h,m]=S.set.time.split(":").map(Number);
+  const n=S.set.days.map(d=>({id:d+1,title:"Zakupki 🛒",body:"Czas na zakupy! Sprawdź swoje listy.",schedule:{on:{weekday:d+1,hour:h,minute:m},allowWhileIdle:true}}));
+  if(n.length)await LN.schedule({notifications:n});
+ }catch(e){toast("Nie udało się ustawić przypomnienia")}
+}
+async function ask(){
+ if(LN){try{const r=await LN.requestPermissions();toast(r.display==="granted"?"Powiadomienia włączone ✓":"Brak zgody na powiadomienia")}catch(e){}return}
+ try{const r=await Notification.requestPermission();toast(r==="granted"?"Powiadomienia włączone ✓":"Brak zgody na powiadomienia")}catch(e){toast("Ta przeglądarka nie obsługuje powiadomień")}}
+function notify(t){
+ if(LN){LN.schedule({notifications:[{id:99,title:"Zakupki 🛒",body:t,schedule:{at:new Date(Date.now()+1500)}}]}).catch(()=>toast(t));toast("Test za chwilę…");return}
+ try{if(window.Notification&&Notification.permission==="granted"){new Notification("Zakupki 🛒",{body:t});return}}catch(e){}
+ toast(t)}
+setInterval(()=>{
+ const s=S.set;if(LN||!s.remind)return;
+ const n=new Date(),hm=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"),key=n.toDateString()+hm;
+ if(hm===s.time&&s.days.includes(n.getDay())&&S.last!==key){S.last=key;save();notify("Czas na zakupy! 🛒")}
+},15000);
+render();sync();
+</script></body></html>
